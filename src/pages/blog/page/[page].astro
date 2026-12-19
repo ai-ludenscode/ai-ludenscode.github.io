@@ -1,0 +1,39 @@
+---
+// 전체 글 2쪽 이후 (/blog/page/2/, /blog/page/3/ …)
+import Pagination from '../../../components/Pagination.astro';
+import PostList from '../../../components/PostList.astro';
+import { SITE_DESCRIPTION } from '../../../consts';
+import ListPage from '../../../layouts/ListPage.astro';
+import { type BlogPostEntry, PAGE_SIZE, get_published_posts } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+	const all_posts = await get_published_posts();
+	const last_page = Math.ceil(all_posts.length / PAGE_SIZE);
+	const paths = [];
+	// 1쪽은 /blog/ 이므로 2쪽부터 만든다
+	for (let page_number = 2; page_number <= last_page; page_number++) {
+		paths.push({
+			params: { page: String(page_number) },
+			props: {
+				page_posts: all_posts.slice((page_number - 1) * PAGE_SIZE, page_number * PAGE_SIZE),
+				page_number,
+				last_page,
+			},
+		});
+	}
+	return paths;
+}
+
+interface Props {
+	page_posts: BlogPostEntry[];
+	page_number: number;
+	last_page: number;
+}
+
+const { page_posts, page_number, last_page } = Astro.props;
+---
+
+<ListPage heading="전체 글" description={SITE_DESCRIPTION} page_number={page_number}>
+	<PostList posts={page_posts} />
+	<Pagination current_page={page_number} last_page={last_page} first_url="/blog/" page_url_prefix="/blog/page/" />
+</ListPage>

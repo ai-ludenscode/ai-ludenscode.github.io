@@ -1,111 +1,56 @@
 ---
-import { Image } from 'astro:assets';
-import BaseHead from '../../components/BaseHead.astro';
-import Footer from '../../components/Footer.astro';
-import FormattedDate from '../../components/FormattedDate.astro';
-import Header from '../../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
-import { get_published_posts } from '../../lib/posts';
+// 전체 글 1쪽 (2쪽부터는 /blog/page/2/)
+import Pagination from '../../components/Pagination.astro';
+import PostList from '../../components/PostList.astro';
+import { SITE_DESCRIPTION } from '../../consts';
+import { CATEGORY_LIST } from '../../data/categories';
+import ListPage from '../../layouts/ListPage.astro';
+import { PAGE_SIZE, get_published_posts } from '../../lib/posts';
 
-// 공개된 글만 최신순으로
-const posts = await get_published_posts();
+const all_posts = await get_published_posts();
+const last_page = Math.max(1, Math.ceil(all_posts.length / PAGE_SIZE));
 ---
 
-<!doctype html>
-<html lang="ko">
-	<head>
-		<BaseHead title={`글 목록 | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
-		<style>
-			main {
-				width: 960px;
-			}
-			ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 2rem;
-				list-style-type: none;
-				margin: 0;
-				padding: 0;
-			}
-			ul li {
-				width: calc(50% - 1rem);
-			}
-			ul li * {
-				text-decoration: none;
-				transition: 0.2s ease;
-			}
-			ul li:first-child {
-				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
-			}
-			ul li:first-child img {
-				width: 100%;
-			}
-			ul li:first-child .title {
-				font-size: 2.369rem;
-			}
-			ul li img {
-				margin-bottom: 0.5rem;
-				border-radius: 12px;
-			}
-			ul li a {
-				display: block;
-			}
-			.title {
-				margin: 0;
-				color: rgb(var(--black));
-				line-height: 1;
-			}
-			.date {
-				margin: 0;
-				color: rgb(var(--gray));
-			}
-			ul li a:hover h4,
-			ul li a:hover .date {
-				color: rgb(var(--accent));
-			}
-			ul a:hover img {
-				box-shadow: var(--box-shadow);
-			}
-			@media (max-width: 720px) {
-				ul {
-					gap: 0.5em;
-				}
-				ul li {
-					width: 100%;
-					text-align: center;
-				}
-				ul li:first-child {
-					margin-bottom: 0;
-				}
-				ul li:first-child .title {
-					font-size: 1.563em;
-				}
-			}
-		</style>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<section>
-				<ul>
-					{posts.map((post) => (
-						<li>
-							<a href={`/blog/${post.id}/`}>
-								{post.data.heroImage && (
-									<Image width={720} height={360} src={post.data.heroImage} alt="" />
-								)}
-								<h4 class="title">{post.data.title}</h4>
-								<p class="date">
-									<FormattedDate date={post.data.pubDate} />
-								</p>
-							</a>
-						</li>
-					))}
-				</ul>
-			</section>
-		</main>
-		<Footer />
-	</body>
-</html>
+<ListPage heading="전체 글" intro={`모든 글 ${all_posts.length}편을 최신순으로 보여 줍니다.`} description={SITE_DESCRIPTION}>
+	<ul class="chips">
+		{
+			CATEGORY_LIST.map((category) => (
+				<li>
+					<a href={`/category/${category.slug}/`}>
+						{category.name} <span>{all_posts.filter((post) => post.data.category === category.slug).length}</span>
+					</a>
+				</li>
+			))
+		}
+		<li><a href="/tags/">태그 전체</a></li>
+	</ul>
+	<PostList posts={all_posts.slice(0, PAGE_SIZE)} />
+	<Pagination current_page={1} last_page={last_page} first_url="/blog/" page_url_prefix="/blog/page/" />
+</ListPage>
+
+<style>
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5em;
+		list-style: none;
+		margin: 0 0 1em 0;
+		padding: 0;
+	}
+	.chips a {
+		display: inline-block;
+		padding: 0.25em 0.8em;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 999px;
+		font-size: 0.85em;
+		color: rgb(var(--gray-dark));
+		text-decoration: none;
+	}
+	.chips a:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+	.chips span {
+		color: rgb(var(--gray));
+	}
+</style>

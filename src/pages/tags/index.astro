@@ -1,0 +1,48 @@
+---
+// 태그 전체 목록 (글이 많은 순)
+import ListPage from '../../layouts/ListPage.astro';
+import { get_published_posts, group_posts_by_tag } from '../../lib/posts';
+
+const tag_groups = group_posts_by_tag(await get_published_posts());
+---
+
+<ListPage heading="태그" intro={`태그 ${tag_groups.length}개`} description="LudensCode AI의 모든 태그 목록입니다.">
+	<ul class="tag-cloud">
+		{
+			tag_groups.map((tag) => (
+				<li>
+					<a href={`/tags/${tag.slug}/`}>
+						#{tag.name} <span>{tag.posts.length}</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</ListPage>
+
+<style>
+	.tag-cloud {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5em;
+		list-style: none;
+		padding: 0;
+	}
+	.tag-cloud a {
+		display: inline-block;
+		padding: 0.25em 0.8em;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 999px;
+		font-size: 0.9em;
+		color: rgb(var(--gray-dark));
+		text-decoration: none;
+	}
+	.tag-cloud a:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+	.tag-cloud span {
+		color: rgb(var(--gray));
+		font-size: 0.85em;
+	}
+</style>

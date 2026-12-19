@@ -8,7 +8,11 @@ import { defineConfig, fontProviders } from 'astro/config';
 export default defineConfig({
 	// 블로그 주소 (GitHub Pages 개인 도메인이라 base 설정은 필요 없음)
 	site: 'https://ai.ludenscode.com',
-	integrations: [mdx(), sitemap()],
+	integrations: [
+		mdx(),
+		// 태그 페이지(얕은 페이지가 많음)와 검색 페이지는 사이트맵에서 제외
+		sitemap({ filter: (page_url) => !page_url.includes('/tags/') && !page_url.includes('/search/') }),
+	],
 	fonts: [
 		{
 			provider: fontProviders.local(),

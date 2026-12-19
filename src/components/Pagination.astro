@@ -1,0 +1,92 @@
+---
+// 번호식 페이지 이동: ‹ 1 … 4 5 [6] 7 8 … 25 ›
+interface Props {
+	current_page: number;
+	last_page: number;
+	// 1쪽 주소 (예: /category/ai-tools/)
+	first_url: string;
+	// 2쪽부터의 주소 앞부분 (예: /category/ai-tools/ → /category/ai-tools/2/)
+	page_url_prefix: string;
+}
+
+const { current_page, last_page, first_url, page_url_prefix } = Astro.props;
+
+function url_for(page_number: number) {
+	return page_number === 1 ? first_url : `${page_url_prefix}${page_number}/`;
+}
+
+// 현재 쪽 앞뒤 2쪽 + 처음과 끝, 사이가 비면 … 표시
+const window_size = 2;
+const page_items: (number | 'gap')[] = [];
+for (let page_number = 1; page_number <= last_page; page_number++) {
+	const is_edge = page_number === 1 || page_number === last_page;
+	const is_near = Math.abs(page_number - current_page) <= window_size;
+	if (is_edge || is_near) {
+		page_items.push(page_number);
+	} else if (page_items[page_items.length - 1] !== 'gap') {
+		page_items.push('gap');
+	}
+}
+---
+
+{
+	last_page > 1 && (
+		<nav class="pagination" aria-label="페이지 이동">
+			{current_page > 1 ? (
+				<a href={url_for(current_page - 1)} rel="prev" aria-label="이전 쪽">‹</a>
+			) : (
+				<span class="disabled">‹</span>
+			)}
+			{page_items.map((item) =>
+				item === 'gap' ? (
+					<span class="gap">…</span>
+				) : item === current_page ? (
+					<span class="current" aria-current="page">{item}</span>
+				) : (
+					<a href={url_for(item)}>{item}</a>
+				),
+			)}
+			{current_page < last_page ? (
+				<a href={url_for(current_page + 1)} rel="next" aria-label="다음 쪽">›</a>
+			) : (
+				<span class="disabled">›</span>
+			)}
+		</nav>
+	)
+}
+
+<style>
+	.pagination {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.3em;
+		margin: 2em 0;
+	}
+	.pagination a,
+	.pagination span {
+		min-width: 2.2em;
+		padding: 0.2em 0.5em;
+		border-radius: 6px;
+		text-align: center;
+		text-decoration: none;
+		font-size: 0.9em;
+	}
+	.pagination a {
+		border: 1px solid rgb(var(--gray-light));
+		color: rgb(var(--gray-dark));
+	}
+	.pagination a:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+	.current {
+		background: var(--accent);
+		color: #fff;
+		font-weight: 700;
+	}
+	.disabled,
+	.gap {
+		color: rgb(var(--gray-light));
+	}
+</style>

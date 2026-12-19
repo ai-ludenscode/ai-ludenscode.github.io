@@ -4,6 +4,7 @@ description: 'AI 리터러시의 뜻과 지금 필요한 이유, 이해·활용�
 pubDate: '2026-12-19'
 heroImage: '../../assets/heroes/what-is-ai-literacy.png'
 heroAlt: 'AI 리터러시란? 뜻, 필요한 이유, 4가지 핵심 역량'
+category: 'ai-literacy'
 tags: ['AI 리터러시', 'AI 리터러시 뜻', '생성형 AI', 'AI 활용법', 'ChatGPT', 'Claude', 'Gemini']
 draft: false
 ---

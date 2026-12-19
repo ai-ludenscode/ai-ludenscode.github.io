@@ -1,49 +1,115 @@
 ---
 import { SITE_TITLE } from '../consts';
-import HeaderLink from './HeaderLink.astro';
+import { CATEGORY_LIST } from '../data/categories';
+
+interface Props {
+	// 글 페이지에서 해당 카테고리 메뉴를 강조하기 위해 전달
+	current_category?: string;
+}
+
+const { current_category } = Astro.props;
+const pathname = Astro.url.pathname;
+
+// 현재 주소가 메뉴 주소로 시작하면 강조
+function is_active(href: string) {
+	return pathname.startsWith(href);
+}
 ---
 
 <header>
-	<nav>
-		<h2>
-			<a href="/">{SITE_TITLE}</a>
-		</h2>
-		<div class="internal-links">
-			<HeaderLink href="/">홈</HeaderLink>
-			<HeaderLink href="/blog">글 목록</HeaderLink>
-			<HeaderLink href="/about">소개</HeaderLink>
+	<div class="top">
+		<a class="logo" href="/">{SITE_TITLE}</a>
+		<div class="utility">
+			<a href="/search/" class:list={{ active: is_active('/search/') }} aria-label="검색">
+				<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+					<circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+					<line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+				</svg>
+				<span>검색</span>
+			</a>
+			<a href="/about/" class:list={{ active: is_active('/about/') }}>소개</a>
 		</div>
+	</div>
+	<nav aria-label="카테고리">
+		<a href="/blog/" class:list={{ active: is_active('/blog/') && !current_category }}>전체 글</a>
+		{
+			CATEGORY_LIST.map((category) => (
+				<a
+					href={`/category/${category.slug}/`}
+					class:list={{
+						active: is_active(`/category/${category.slug}/`) || current_category === category.slug,
+					}}
+				>
+					{category.name}
+				</a>
+			))
+		}
 	</nav>
 </header>
 <style>
 	header {
-		margin: 0;
-		padding: 0 1em;
 		background: white;
 		box-shadow: 0 2px 8px rgba(var(--black), 5%);
 	}
-	h2 {
-		margin: 0;
-		font-size: 1em;
-	}
-	h2 a,
-	h2 a.active {
-		text-decoration: none;
-	}
+	.top,
 	nav {
+		max-width: 960px;
+		margin: 0 auto;
+		padding: 0 1em;
 		display: flex;
 		align-items: center;
+	}
+	.top {
 		justify-content: space-between;
-		flex-wrap: wrap;
+		padding-top: 0.6em;
+	}
+	.logo {
+		font-weight: 700;
+		font-size: 1.05em;
+		color: rgb(var(--black));
+		text-decoration: none;
+	}
+	.utility {
+		display: flex;
+		gap: 0.4em;
+	}
+	.utility a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25em;
+		padding: 0.3em 0.6em;
+		border-radius: 6px;
+		font-size: 0.85em;
+		color: rgb(var(--gray-dark));
+		text-decoration: none;
+	}
+	.utility a:hover,
+	.utility a.active {
+		background: rgba(var(--gray-light), 0.7);
+	}
+	/* 카테고리 메뉴: 휴대폰에서는 가로로 밀어서 보기 */
+	nav {
+		gap: 0.2em;
+		overflow-x: auto;
+		white-space: nowrap;
+		scrollbar-width: none;
+	}
+	nav::-webkit-scrollbar {
+		display: none;
 	}
 	nav a {
-		padding: 1em 0.5em;
-		color: var(--black);
-		border-bottom: 4px solid transparent;
+		padding: 0.7em 0.6em;
+		font-size: 0.9em;
+		color: rgb(var(--gray-dark));
+		border-bottom: 3px solid transparent;
 		text-decoration: none;
 	}
+	nav a:hover {
+		color: var(--accent);
+	}
 	nav a.active {
-		text-decoration: none;
+		color: var(--accent);
 		border-bottom-color: var(--accent);
+		font-weight: 700;
 	}
 </style>

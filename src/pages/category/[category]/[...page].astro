@@ -1,0 +1,84 @@
+---
+// 카테고리 페이지 (/category/ai-tools/, /category/ai-tools/2/ …)
+import type { GetStaticPaths, Page } from 'astro';
+import Pagination from '../../../components/Pagination.astro';
+import PostList from '../../../components/PostList.astro';
+import { CATEGORY_LIST } from '../../../data/categories';
+import ListPage from '../../../layouts/ListPage.astro';
+import { type BlogPostEntry, PAGE_SIZE, get_published_posts, group_posts_by_tag } from '../../../lib/posts';
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const all_posts = await get_published_posts();
+	return CATEGORY_LIST.flatMap((category) => {
+		const category_posts = all_posts.filter((post) => post.data.category === category.slug);
+		// 이 카테고리에서 많이 쓰인 태그 상위 12개
+		const top_tags = group_posts_by_tag(category_posts)
+			.slice(0, 12)
+			.map((tag) => ({ name: tag.name, slug: tag.slug, count: tag.posts.length }));
+		return paginate(category_posts, {
+			params: { category: category.slug },
+			props: { category, top_tags, total_count: category_posts.length },
+			pageSize: PAGE_SIZE,
+		});
+	});
+}) satisfies GetStaticPaths;
+
+interface Props {
+	page: Page<BlogPostEntry>;
+	category: (typeof CATEGORY_LIST)[number];
+	top_tags: { name: string; slug: string; count: number }[];
+	total_count: number;
+}
+
+const { page, category, top_tags, total_count } = Astro.props;
+const base_url = `/category/${category.slug}/`;
+---
+
+<ListPage
+	heading={category.name}
+	intro={`${category.description} (글 ${total_count}편)`}
+	description={category.description}
+	page_number={page.currentPage}
+>
+	{
+		top_tags.length > 0 && page.currentPage === 1 && (
+			<ul class="tags">
+				{top_tags.map((tag) => (
+					<li>
+						<a href={`/tags/${tag.slug}/`}>
+							#{tag.name} <span>{tag.count}</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		)
+	}
+	<PostList posts={page.data} show_category={false} />
+	<Pagination current_page={page.currentPage} last_page={page.lastPage} first_url={base_url} page_url_prefix={base_url} />
+</ListPage>
+
+<style>
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4em;
+		list-style: none;
+		margin: 0 0 1em 0;
+		padding: 0;
+	}
+	.tags a {
+		display: inline-block;
+		padding: 0.15em 0.7em;
+		border-radius: 999px;
+		background: rgba(var(--gray-light), 0.6);
+		font-size: 0.8em;
+		color: rgb(var(--gray-dark));
+		text-decoration: none;
+	}
+	.tags a:hover {
+		color: var(--accent);
+	}
+	.tags span {
+		color: rgb(var(--gray));
+	}
+</style>

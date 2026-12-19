@@ -1,18 +1,43 @@
 ---
+// 글 페이지 틀 (소개 페이지도 이 틀을 사용, 이때는 category가 없음)
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-
-type Props = CollectionEntry<'blog'>['data'];
-
 import { SITE_TITLE } from '../consts';
+import { get_category } from '../data/categories';
+import { type BlogPostEntry, tag_to_slug } from '../lib/posts';
 
-const { title, description, pubDate, updatedDate, heroImage, heroAlt, tags = [] } = Astro.props;
+type Props = Omit<BlogPostEntry['data'], 'category' | 'tags' | 'featured' | 'draft'> & {
+	category?: string;
+	tags?: string[];
+	draft?: boolean;
+	related_posts?: BlogPostEntry[];
+	newer_post?: BlogPostEntry;
+	older_post?: BlogPostEntry;
+};
+
+const {
+	title,
+	description,
+	pubDate,
+	updatedDate,
+	heroImage,
+	heroAlt,
+	category: category_slug,
+	tags = [],
+	draft = false,
+	related_posts = [],
+	newer_post,
+	older_post,
+} = Astro.props;
+
+const category = category_slug ? get_category(category_slug) : undefined;
 // 대표 이미지 설명이 없으면 글 제목을 대신 사용
 const hero_alt_text = heroAlt ?? title;
+// 글(카테고리가 있는 페이지)만 검색 색인에 넣는다
+const is_post = Boolean(category);
 ---
 
 <!doctype html>
@@ -24,98 +49,249 @@ const hero_alt_text = heroAlt ?? title;
 			description={description}
 			image={heroImage}
 			image_alt={hero_alt_text}
-			page_type="article"
+			page_type={is_post ? 'article' : 'website'}
 			pub_date={pubDate}
 			updated_date={updatedDate}
 			tags={tags}
 		/>
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
-			}
-			.hero-image {
-				width: 100%;
-			}
-			.hero-image img {
-				display: block;
-				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
-			}
-			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
-			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
-			}
-			.last-updated-on {
-				font-style: italic;
-			}
-			.tags {
-				display: flex;
-				flex-wrap: wrap;
-				justify-content: center;
-				gap: 0.4em;
-				margin: 0 0 1em 0;
-				padding: 0;
-				list-style: none;
-				line-height: 1.4;
-			}
-			.tags li {
-				padding: 0.1em 0.6em;
-				border-radius: 999px;
-				background: rgba(var(--gray-light), 0.6);
-				color: rgb(var(--gray-dark));
-				font-size: 0.85em;
-			}
-		</style>
 	</head>
 
 	<body>
-		<Header />
+		<Header current_category={category?.slug} />
 		<main>
 			<article>
+				{
+					category && (
+						<nav class="breadcrumb" aria-label="현재 위치">
+							<a href="/">홈</a>
+							<span aria-hidden="true">›</span>
+							<a href={`/category/${category.slug}/`}>{category.name}</a>
+						</nav>
+					)
+				}
 				<div class="hero-image">
 					{heroImage && <Image width={1020} height={536} src={heroImage} alt={hero_alt_text} loading="eager" />}
 				</div>
-				<div class="prose">
+				<div class="prose" data-pagefind-body={is_post ? '' : undefined}>
 					<div class="title">
 						<div class="date">
+							{
+								category && (
+									<span class="category" data-pagefind-filter="카테고리">
+										{category.name}
+									</span>
+								)
+							}
 							<FormattedDate date={pubDate} />
-							{updatedDate && (
-								<div class="last-updated-on">
-									최종 수정: <FormattedDate date={updatedDate} />
-								</div>
-							)}
+							{draft && <span class="draft">초안 (배포되지 않음)</span>}
+							{
+								updatedDate && (
+									<div class="last-updated-on">
+										최종 수정: <FormattedDate date={updatedDate} />
+									</div>
+								)
+							}
 						</div>
-						<h1>{title}</h1>
-						{tags.length > 0 && (
-							<ul class="tags">
-								{tags.map((tag) => <li>#{tag}</li>)}
-							</ul>
-						)}
+						<h1 data-pagefind-meta="title">{title}</h1>
+						{
+							tags.length > 0 && (
+								<ul class="tags" data-pagefind-ignore>
+									{tags.map((tag) => (
+										<li>
+											<a href={`/tags/${tag_to_slug(tag)}/`}>#{tag}</a>
+										</li>
+									))}
+								</ul>
+							)
+						}
 						<hr />
 					</div>
 					<slot />
 				</div>
+
+				{
+					is_post && (newer_post || older_post) && (
+						<nav class="adjacent" aria-label={`${category?.name} 이전 글, 다음 글`}>
+							{older_post ? (
+								<a class="older" href={`/blog/${older_post.id}/`}>
+									<span>‹ 이전 글</span>
+									{older_post.data.title}
+								</a>
+							) : (
+								<span />
+							)}
+							{newer_post && (
+								<a class="newer" href={`/blog/${newer_post.id}/`}>
+									<span>다음 글 ›</span>
+									{newer_post.data.title}
+								</a>
+							)}
+						</nav>
+					)
+				}
+
+				{
+					related_posts.length > 0 && (
+						<section class="related" aria-labelledby="related-heading">
+							<h2 id="related-heading">함께 읽으면 좋은 글</h2>
+							<ul>
+								{related_posts.map((post) => (
+									<li>
+										<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+									</li>
+								))}
+							</ul>
+						</section>
+					)
+				}
 			</article>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	main {
+		width: calc(100% - 2em);
+		max-width: 100%;
+		margin: 0;
+	}
+	.breadcrumb,
+	.adjacent,
+	.related {
+		width: 720px;
+		max-width: calc(100% - 2em);
+		margin: 0 auto;
+	}
+	.breadcrumb {
+		display: flex;
+		gap: 0.5em;
+		padding: 0 1em 1em 1em;
+		font-size: 0.8em;
+		color: rgb(var(--gray));
+	}
+	.breadcrumb a {
+		color: rgb(var(--gray));
+		text-decoration: none;
+	}
+	.breadcrumb a:hover {
+		color: var(--accent);
+	}
+	.hero-image {
+		width: 100%;
+	}
+	.hero-image img {
+		display: block;
+		margin: 0 auto;
+		border-radius: 12px;
+		box-shadow: var(--box-shadow);
+	}
+	.prose {
+		width: 720px;
+		max-width: calc(100% - 2em);
+		margin: auto;
+		padding: 1em;
+		color: rgb(var(--gray-dark));
+	}
+	.title {
+		margin-bottom: 1em;
+		padding: 1em 0;
+		text-align: center;
+		line-height: 1.3;
+	}
+	.title h1 {
+		margin: 0.3em 0 0.5em 0;
+	}
+	.date {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: 0.6em;
+		margin-bottom: 0.5em;
+		color: rgb(var(--gray));
+		font-size: 0.85em;
+	}
+	.category {
+		padding: 0.05em 0.7em;
+		border-radius: 999px;
+		background: rgba(35, 55, 255, 0.08);
+		color: var(--accent);
+		font-weight: 700;
+	}
+	.draft {
+		padding: 0.05em 0.7em;
+		border-radius: 999px;
+		background: #fef3c7;
+		color: #92400e;
+		font-weight: 700;
+	}
+	.last-updated-on {
+		width: 100%;
+		font-style: italic;
+	}
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.4em;
+		margin: 0 0 1em 0;
+		padding: 0;
+		list-style: none;
+		line-height: 1.4;
+	}
+	.tags a {
+		display: inline-block;
+		padding: 0.1em 0.6em;
+		border-radius: 999px;
+		background: rgba(var(--gray-light), 0.6);
+		color: rgb(var(--gray-dark));
+		font-size: 0.8em;
+		text-decoration: none;
+	}
+	.tags a:hover {
+		color: var(--accent);
+	}
+	.adjacent {
+		display: flex;
+		justify-content: space-between;
+		gap: 1em;
+		padding: 1.5em 1em;
+		border-top: 1px solid rgb(var(--gray-light));
+	}
+	.adjacent a {
+		flex: 1;
+		max-width: 48%;
+		color: rgb(var(--gray-dark));
+		text-decoration: none;
+		font-size: 0.9em;
+		line-height: 1.4;
+	}
+	.adjacent a span {
+		display: block;
+		margin-bottom: 0.2em;
+		font-size: 0.85em;
+		color: rgb(var(--gray));
+	}
+	.adjacent a:hover {
+		color: var(--accent);
+	}
+	.adjacent .newer {
+		text-align: right;
+	}
+	.related {
+		padding: 1em 1em 2em 1em;
+		border-top: 1px solid rgb(var(--gray-light));
+	}
+	.related h2 {
+		margin-top: 0.5em;
+		font-size: 1.1em;
+	}
+	.related ul {
+		padding-left: 1.2em;
+		font-size: 0.95em;
+	}
+	.related a {
+		text-decoration: none;
+	}
+</style>

@@ -1,0 +1,52 @@
+---
+// 목록형 페이지 공통 틀 (전체 글, 카테고리, 태그, 검색)
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+
+interface Props {
+	// 화면에 보이는 제목
+	heading: string;
+	// 제목 아래 소개 문구
+	intro?: string;
+	// 검색 결과·공유에 쓰이는 설명
+	description: string;
+	noindex?: boolean;
+	// 1쪽이 아니면 "(2쪽)"처럼 제목에 붙임
+	page_number?: number;
+}
+
+const { heading, intro, description, noindex = false, page_number = 1 } = Astro.props;
+const page_suffix = page_number > 1 ? ` (${page_number}쪽)` : '';
+---
+
+<!doctype html>
+<html lang="ko">
+	<head>
+		<BaseHead title={`${heading}${page_suffix} | ${SITE_TITLE}`} description={description} noindex={noindex} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>{heading}{page_suffix}</h1>
+			{intro && <p class="intro">{intro}</p>}
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		width: 820px;
+	}
+	h1 {
+		font-size: 1.8em;
+		margin-bottom: 0.3em;
+	}
+	.intro {
+		color: rgb(var(--gray));
+		margin-bottom: 1.5em;
+	}
+</style>

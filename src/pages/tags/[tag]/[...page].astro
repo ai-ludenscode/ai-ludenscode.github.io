@@ -1,0 +1,45 @@
+---
+// 태그 페이지 (/tags/claude/, /tags/claude/2/ …)
+import type { GetStaticPaths, Page } from 'astro';
+import Pagination from '../../../components/Pagination.astro';
+import PostList from '../../../components/PostList.astro';
+import ListPage from '../../../layouts/ListPage.astro';
+import {
+	type BlogPostEntry,
+	PAGE_SIZE,
+	TAG_INDEX_MIN_POSTS,
+	get_published_posts,
+	group_posts_by_tag,
+} from '../../../lib/posts';
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const tag_groups = group_posts_by_tag(await get_published_posts());
+	return tag_groups.flatMap((tag) =>
+		paginate(tag.posts, {
+			params: { tag: tag.slug },
+			props: { tag_name: tag.name, total_count: tag.posts.length },
+			pageSize: PAGE_SIZE,
+		}),
+	);
+}) satisfies GetStaticPaths;
+
+interface Props {
+	page: Page<BlogPostEntry>;
+	tag_name: string;
+	total_count: number;
+}
+
+const { page, tag_name, total_count } = Astro.props;
+const base_url = `/tags/${Astro.params.tag}/`;
+---
+
+<ListPage
+	heading={`#${tag_name}`}
+	intro={`'${tag_name}' 태그가 붙은 글 ${total_count}편`}
+	description={`${tag_name} 관련 글 모음`}
+	noindex={total_count < TAG_INDEX_MIN_POSTS}
+	page_number={page.currentPage}
+>
+	<PostList posts={page.data} />
+	<Pagination current_page={page.currentPage} last_page={page.lastPage} first_url={base_url} page_url_prefix={base_url} />
+</ListPage>
