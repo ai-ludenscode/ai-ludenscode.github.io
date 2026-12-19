@@ -13,6 +13,6 @@ export const PARENT_SITE_URL = 'https://ludenscode.com';
 
 // 검색엔진 소유 확인 코드 (값이 비어 있으면 메타 태그를 출력하지 않음)
 // Google Search Console → 속성 추가(URL 접두어) → HTML 태그 방식의 content 값
-export const GOOGLE_SITE_VERIFICATION = '';
+export const GOOGLE_SITE_VERIFICATION = 'fW40nul_4y_iA_pmGTWJqzWZPmCxkes8hgWLxfINrbo';
 // 네이버 서치어드바이저 → 사이트 등록 → HTML 태그 방식의 content 값
 export const NAVER_SITE_VERIFICATION = '';
