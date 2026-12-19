@@ -1,5 +1,5 @@
 ---
-import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
+import AboutHeroImage from '../assets/heroes/about.png';
 import Layout from '../layouts/BlogPost.astro';
 import { PARENT_SITE_NAME, PARENT_SITE_URL, SITE_TITLE } from '../consts';
 ---
@@ -9,6 +9,7 @@ import { PARENT_SITE_NAME, PARENT_SITE_URL, SITE_TITLE } from '../consts';
 	description="AI, IT, AI 리터러시를 직접 써 보고 정리하는 블로그를 소개합니다."
 	pubDate={new Date('2026-12-19')}
 	heroImage={AboutHeroImage}
+	heroAlt="LudensCode AI 소개: AI를 직접 써 보고, 쉽게 정리합니다"
 >
 	<p>
 		{SITE_TITLE}은 AI 도구와 IT 기술을 <strong>직접 써 본 경험</strong>을 바탕으로,
