@@ -1,12 +1,12 @@
 ---
 title: 'Claude Code vs Antigravity CLI headless 모드 비교: 실행 시간과 출력 형식 실측'
 description: 'claude -p와 agy -p를 같은 질문으로 실행해 응답 시간, JSON 출력 형식, 권한 처리 방식을 비교했습니다. AI CLI를 스크립트나 자동화에 붙이려는 분을 위한 실측 기록입니다.'
-pubDate: '2026-12-19T19:00:00+09:00'
-heroImage: '../../assets/heroes/claude-code-vs-antigravity-headless.png'
+pubDate: '2026-12-21T09:00:00+09:00'
+heroImage: '../../assets/heroes/claude-p-vs-agy-p-headless-mode-benchmark.png'
 heroAlt: 'headless 모드 비교: claude -p와 agy -p 실측 결과'
 category: 'ai-tools'
 tags: ['Claude Code', 'Antigravity CLI', 'headless 모드', 'AI 자동화', 'CLI']
-draft: true
+draft: false
 ---
 
 저는 API를 쓰지 않고 구독 중인 AI만으로 블로그 글쓰기를 자동화하고 싶었습니다. 그러려면 프로그램이 Claude Code와 Antigravity CLI를 대신 불러야 합니다. 그런데 막상 설계하려고 보니 기본적인 것도 몰랐습니다. 한 번 부르는 데 몇 초가 걸리는지, 결과는 어떤 모양으로 돌아오는지, 승인이 필요한 작업은 어떻게 되는지.

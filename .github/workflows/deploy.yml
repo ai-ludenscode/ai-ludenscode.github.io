@@ -6,6 +6,10 @@ on:
     branches: [main]
   # Actions 탭에서 수동 실행 허용
   workflow_dispatch:
+  # 매일 09:20(한국 시간, UTC 00:20)에 다시 빌드해서 공개 시각이 지난 예약 글을 내보낸다
+  # (정각은 GitHub 예약 실행이 몰려 늦어지기 쉬워 20분으로 둠)
+  schedule:
+    - cron: '20 0 * * *'
 
 permissions:
   contents: read

@@ -1,12 +1,12 @@
 ---
 title: 'API 없이 AI로 블로그 운영하기: 구독형 AI CLI를 활용한 구조'
 description: 'API 키와 토큰 과금 없이, 구독 중인 Claude와 Gemini의 CLI만으로 블로그 글을 쓰고 배포하는 구조를 설계했습니다. 장점과 한계, 약관상 주의점까지 정리합니다.'
-pubDate: '2026-12-19T18:00:00+09:00'
-heroImage: '../../assets/heroes/blog-automation-without-api.png'
+pubDate: '2026-12-21T09:10:00+09:00'
+heroImage: '../../assets/heroes/blog-automation-without-api-claude-gemini-cli.png'
 heroAlt: 'API 없이 블로그 자동화: 구독형 AI CLI로 만드는 글쓰기 흐름'
 category: 'ai-workflow'
 tags: ['AI 블로그 자동화', 'Claude', 'Gemini', 'AI 글쓰기', 'Astro']
-draft: true
+draft: false
 ---
 
 블로그를 만들기로 하고 AI와 처음 설계를 논의했을 때, 처음 나온 안은 전형적인 구조였습니다. 웹 서비스를 만들고, AI 회사의 API를 연결하고, 클라우드에 데이터베이스를 붙이는 방식이었습니다. 깔끔했지만 마음에 걸리는 점이 있었습니다. **이미 Claude와 Gemini를 구독하고 있는데, 왜 API 요금을 또 내야 하지?**

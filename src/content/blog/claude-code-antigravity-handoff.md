@@ -1,12 +1,12 @@
 ---
 title: 'Claude Code 토큰 제한 대비: Antigravity CLI로 작업 이어가는 법'
 description: 'Claude Code가 사용량 제한에 걸려도 Antigravity CLI(agy)로 끊김 없이 작업을 이어가는 인수인계 구조를 실제로 만들어 본 과정입니다. AGENTS.md, 인수인계 파일, hook, 전환 스크립트까지 정리했습니다.'
-pubDate: '2026-12-19T20:00:00+09:00'
-heroImage: '../../assets/heroes/claude-code-antigravity-handoff.png'
+pubDate: '2026-12-20T09:10:00+09:00'
+heroImage: '../../assets/heroes/claude-code-antigravity-cli-handoff-token-limit.png'
 heroAlt: '토큰 제한 대비 전략: Claude Code에서 Antigravity CLI로 인수인계'
 category: 'ai-tools'
 tags: ['Claude Code', 'Antigravity CLI', 'AI 코딩 에이전트', '토큰 제한', 'AGENTS.md']
-draft: true
+draft: false
 ---
 
 이 블로그를 만들기로 하고 Claude Code를 켰을 때, 제가 가장 먼저 한 질문은 블로그에 관한 것이 아니었습니다. **"토큰 제한에 걸리면 어떻게 하지?"**였습니다. 긴 작업을 하다 보면 사용량 제한은 꼭 가장 바쁠 때 걸립니다. 그때마다 기다리거나, 다른 AI 도구를 열어 처음부터 상황을 다시 설명하는 일은 생각만 해도 번거로웠습니다.

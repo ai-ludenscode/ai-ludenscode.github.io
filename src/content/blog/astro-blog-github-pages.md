@@ -1,13 +1,13 @@
 ---
 title: 'Astro 블로그 만들고 GitHub Pages에 개인 도메인으로 배포하기'
 description: 'Astro 공식 블로그 템플릿으로 블로그를 만들고, GitHub Actions로 GitHub Pages에 자동 배포한 뒤 개인 도메인과 HTTPS까지 연결하는 과정을 실제 작업 순서대로 정리했습니다.'
-pubDate: '2026-12-19T15:00:00+09:00'
-heroImage: '../../assets/heroes/astro-blog-github-pages.png'
+pubDate: '2026-12-19T18:00:00+09:00'
+heroImage: '../../assets/heroes/astro-blog-github-pages-custom-domain-deploy.png'
 heroAlt: 'Astro + GitHub Pages: 블로그 만들고 개인 도메인 연결까지'
 category: 'it-tech'
 tags: ['Astro 블로그', 'GitHub Pages', '정적 사이트', '개인 도메인', 'GitHub Actions']
 series: 'astro-blog'
-draft: true
+draft: false
 ---
 
 블로그를 어디에 올릴지 정할 때 고민은 길지 않았습니다. 서버 비용 없이, 글은 파일로 관리하고, 디자인과 SEO는 마음대로 바꿀 수 있는 곳. 그래서 Astro와 GitHub Pages를 골랐습니다.

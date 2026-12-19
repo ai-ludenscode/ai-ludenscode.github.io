@@ -1,12 +1,12 @@
 ---
 title: 'AI 환각(hallucination)이란? 그럴듯한 오답을 걸러내는 6가지 방법'
 description: 'AI 환각은 생성형 AI가 사실이 아닌 내용을 그럴듯하게 만들어 내는 현상입니다. 환각이 생기는 이유와 자주 나타나는 상황, 오답을 걸러내는 6가지 실천 방법을 정리했습니다.'
-pubDate: '2026-12-19T16:00:00+09:00'
-heroImage: '../../assets/heroes/ai-hallucination.png'
+pubDate: '2026-12-20T09:00:00+09:00'
+heroImage: '../../assets/heroes/ai-hallucination-fake-paper-check.png'
 heroAlt: 'AI 환각이란? 그럴듯한 오답을 걸러내는 6가지 방법'
 category: 'ai-literacy'
 tags: ['AI 환각', 'AI 리터러시', '생성형 AI', '팩트체크', 'AI 활용법']
-draft: true
+draft: false
 ---
 
 AI를 이용해 로봇 관련 논문을 검색하던 중이었습니다. AI가 **제 마음에 딱 맞는 논문**을 찾아 줬습니다. 반가운 마음에 링크를 타고 들어가 봤는데, **그런 논문은 존재하지 않았습니다.** AI가 알려 준 논문은 실제로는 없는 논문이었습니다.

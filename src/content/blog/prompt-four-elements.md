@@ -1,12 +1,12 @@
 ---
 title: '좋은 프롬프트의 4요소: 대상, 목적, 분량, 형식 (예시 포함)'
 description: 'AI 답변이 기대와 다르게 나온다면 프롬프트에 대상, 목적, 분량, 형식이 빠졌기 때문일 가능성이 큽니다. 4요소로 프롬프트를 고치는 방법을 나쁜 예와 좋은 예로 비교해 정리했습니다.'
-pubDate: '2026-12-19T17:00:00+09:00'
-heroImage: '../../assets/heroes/prompt-four-elements.png'
+pubDate: '2026-12-22T09:00:00+09:00'
+heroImage: '../../assets/heroes/good-prompt-4-elements-audience-purpose-length-format.png'
 heroAlt: '좋은 프롬프트 4요소: 대상, 목적, 분량, 형식'
 category: 'ai-workflow'
 tags: ['프롬프트 작성법', '프롬프트', 'ChatGPT', 'Claude', 'AI 활용법']
-draft: true
+draft: false
 ---
 
 AI를 쓰다 보면 같은 AI인데도 어떤 날은 답이 딱 맞고, 어떤 날은 엉뚱하게 느껴집니다. 저는 처음에 그 차이를 AI의 컨디션 탓으로 돌렸습니다. 그런데 답이 마음에 안 들었던 질문들을 다시 보니 공통점이 있었습니다. 질문이 짧았고, **제 머릿속에만 있는 맥락**을 AI에게 알려 주지 않았습니다.

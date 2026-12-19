@@ -8,10 +8,16 @@ export const PAGE_SIZE = 20;
 export const TAG_INDEX_MIN_POSTS = 3;
 
 // 공개된 글을 최신순으로 가져온다.
-// 로컬 미리보기(astro dev)에서는 초안도 보여 주고, 배포 빌드에서는 초안을 뺀다.
+// 로컬 미리보기(astro dev)에서는 초안과 예약 글도 보여 주고,
+// 배포 빌드에서는 초안과 공개 시각(pubDate)이 아직 오지 않은 예약 글을 뺀다.
+// 매일 아침 GitHub Actions가 다시 빌드하므로, 공개 시각이 지난 글이 그때 나타난다.
 export async function get_published_posts() {
-	const show_drafts = import.meta.env.DEV;
-	const all_posts = await getCollection('blog', ({ data }) => show_drafts || !data.draft);
+	const show_unpublished = import.meta.env.DEV;
+	const build_time = Date.now();
+	const all_posts = await getCollection(
+		'blog',
+		({ data }) => show_unpublished || (!data.draft && data.pubDate.valueOf() <= build_time),
+	);
 	return all_posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 

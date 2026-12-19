@@ -1,13 +1,13 @@
 ---
 title: 'GitHub Pages 개인 도메인에서 http만 404가 날 때 해결법'
 description: 'GitHub Pages에 개인 도메인을 연결했는데 https는 열리고 http만 404가 나는 문제를 실제로 겪고 해결한 기록입니다. 확인 순서와 해결 방법, 함께 점검할 체크리스트를 정리했습니다.'
-pubDate: '2026-12-19T14:00:00+09:00'
-heroImage: '../../assets/heroes/github-pages-custom-domain-http-404.png'
+pubDate: '2026-12-19T18:10:00+09:00'
+heroImage: '../../assets/heroes/github-pages-custom-domain-http-404-fix.png'
 heroAlt: 'http만 404일 때: GitHub Pages 개인 도메인 문제 해결'
 category: 'it-tech'
 tags: ['GitHub Pages 404', 'GitHub Pages', '개인 도메인', 'HTTPS', 'GitHub Actions']
 series: 'astro-blog'
-draft: true
+draft: false
 ---
 
 블로그 첫 배포를 마치고 개인 도메인까지 연결한 날이었습니다. `https://`로 들어가니 블로그가 잘 열렸고, 인증서도 30초 만에 발급되었습니다. 다 끝났다고 생각하고 마지막으로 `http://` 주소를 확인했는데, **GitHub의 404 페이지**가 떴습니다.
