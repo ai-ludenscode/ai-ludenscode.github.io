@@ -13,6 +13,8 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
+			// 대표 이미지 설명 (이미지 검색, 접근성용. 대표 이미지가 있으면 반드시 작성)
+			heroAlt: z.string().optional(),
 			// 분류용 태그
 			tags: z.array(z.string()).default([]),
 			// true면 목록, 글 페이지, RSS, 사이트맵에서 모두 제외
