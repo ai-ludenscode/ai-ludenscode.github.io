@@ -1,0 +1,17 @@
+---
+interface Props {
+	date: Date;
+}
+
+const { date } = Astro.props;
+---
+
+<!-- 한국어 날짜 형식 (예: 2026년 12월 19일) -->
+<time datetime={date.toISOString()}>
+	{date.toLocaleDateString('ko-KR', {
+		year: 'numeric',
+		month: 'long',
+		day: 'numeric',
+		timeZone: 'Asia/Seoul',
+	})}
+</time>

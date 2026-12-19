@@ -1,0 +1,29 @@
+---
+import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
+import Layout from '../layouts/BlogPost.astro';
+import { PARENT_SITE_NAME, PARENT_SITE_URL, SITE_TITLE } from '../consts';
+---
+
+<Layout
+	title={`${SITE_TITLE} 소개`}
+	description="AI, IT, AI 리터러시를 직접 써 보고 정리하는 블로그를 소개합니다."
+	pubDate={new Date('2026-12-19')}
+	heroImage={AboutHeroImage}
+>
+	<p>
+		{SITE_TITLE}은 AI 도구와 IT 기술을 <strong>직접 써 본 경험</strong>을 바탕으로,
+		처음 접하는 분도 이해할 수 있게 정리하는 블로그입니다.
+	</p>
+
+	<h2>다루는 주제</h2>
+	<ul>
+		<li><strong>AI 도구 실사용기</strong>: 생성형 AI, 코딩 에이전트, 업무 자동화 도구를 실제로 써 본 결과</li>
+		<li><strong>IT 기술</strong>: 개발 환경, 웹, 클라우드 등 실무에서 쓰는 기술</li>
+		<li><strong>AI 리터러시</strong>: AI가 무엇을 잘하고 무엇을 못하는지, 어떻게 판단하고 활용해야 하는지</li>
+	</ul>
+
+	<h2>운영</h2>
+	<p>
+		코딩 교육 사이트 <a href={PARENT_SITE_URL}>{PARENT_SITE_NAME}</a>에서 운영합니다.
+	</p>
+</Layout>

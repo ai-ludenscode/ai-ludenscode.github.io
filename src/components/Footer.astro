@@ -1,0 +1,34 @@
+---
+import { PARENT_SITE_NAME, PARENT_SITE_URL, SITE_AUTHOR } from '../consts';
+
+const today = new Date();
+---
+
+<footer>
+	<p>&copy; {today.getFullYear()} {SITE_AUTHOR}. All rights reserved.</p>
+	<p class="links">
+		<a href={PARENT_SITE_URL}>{PARENT_SITE_NAME}</a>
+		<span aria-hidden="true">·</span>
+		<a href="/rss.xml">RSS</a>
+	</p>
+</footer>
+<style>
+	footer {
+		padding: 2em 1em 6em 1em;
+		background: linear-gradient(var(--gray-gradient)) no-repeat;
+		color: rgb(var(--gray));
+		text-align: center;
+	}
+	.links {
+		display: flex;
+		justify-content: center;
+		gap: 0.5em;
+	}
+	.links a {
+		text-decoration: none;
+		color: rgb(var(--gray));
+	}
+	.links a:hover {
+		color: rgb(var(--gray-dark));
+	}
+</style>
