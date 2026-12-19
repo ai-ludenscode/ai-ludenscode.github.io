@@ -20,6 +20,9 @@ draft: false
 
 ## 준비물
 
+![새 웹사이트를 구성하는 사람](../../assets/posts/astro-blog-github-pages/astro-blog-github-pages-1.webp)
+*새 웹사이트를 구성하는 사람 (AI 생성 이미지)*
+
 - Node.js (이 블로그는 v24 사용)
 - GitHub 계정과 `gh` CLI (선택, 명령줄로 저장소를 만들 때 편리)
 - 개인 도메인 (선택, 없으면 `사용자명.github.io` 주소를 씁니다)
@@ -27,6 +30,9 @@ draft: false
 ## 1. Astro 블로그 만들기
 
 Astro 공식 블로그 템플릿으로 시작합니다.
+
+![코드로 블로그를 만드는 개발자](../../assets/posts/astro-blog-github-pages/astro-blog-github-pages-2.webp)
+*코드로 블로그를 만드는 개발자 (AI 생성 이미지)*
 
 ```bash
 npm create astro@latest blog -- --template blog --install --no-git --skip-houston --yes
@@ -72,6 +78,9 @@ export default defineConfig({
 ## 3. GitHub Actions 배포 설정
 
 `.github/workflows/deploy.yml`을 만듭니다. `main` 브랜치에 push할 때마다 빌드하고 배포합니다.
+
+![글 작성, 빌드, 배포로 이어지는 흐름](../../assets/posts/astro-blog-github-pages/astro-blog-github-pages-3.webp)
+*글 작성, 빌드, 배포로 이어지는 흐름 (AI 생성 이미지)*
 
 ```yaml
 name: Deploy to GitHub Pages
@@ -161,6 +170,9 @@ gh api -X PUT repos/조직이름/저장소이름/pages -f cname=ai.ludenscode.co
 ```
 
 ## 6. 확인
+
+![배포된 블로그를 확인하는 사람](../../assets/posts/astro-blog-github-pages/astro-blog-github-pages-4.webp)
+*배포된 블로그를 확인하는 사람 (AI 생성 이미지)*
 
 - `https://내도메인/` 접속
 - `https://사용자명.github.io/`가 개인 도메인으로 자동 이동하는지

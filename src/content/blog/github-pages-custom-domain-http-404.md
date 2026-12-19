@@ -36,6 +36,9 @@ GitHub Pages에 개인 도메인을 연결했는데, **`https://`로는 잘 열�
 
 먼저 DNS가 GitHub로 제대로 연결되는지 확인했습니다.
 
+![도메인 이름이 서버를 가리키는지 확인하는 장면](../../assets/posts/github-pages-custom-domain-http-404/github-pages-custom-domain-http-404-2.webp)
+*도메인 이름이 서버를 가리키는지 확인하는 장면 (AI 생성 이미지)*
+
 ```powershell
 Resolve-DnsName ai.ludenscode.com
 ```
