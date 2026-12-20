@@ -15,6 +15,9 @@ draft: false
 
 ## AI 검색과 포털 검색, 작동 방식의 차이
 
+![링크 목록과 요약 답변을 비교한 장면](../../assets/posts/ai-search-vs-portal-search/ai-search-vs-portal-search-1.webp)
+*링크 목록과 요약 답변을 비교한 장면 (AI 생성 이미지)*
+
 | 구분 | 포털 검색 (네이버, 구글) | AI 검색 (ChatGPT, Perplexity 등) |
 |---|---|---|
 | 결과 형태 | 관련 문서 **링크 목록** | 여러 자료를 종합한 **요약 답변** |
@@ -26,6 +29,9 @@ draft: false
 포털 검색은 **"어디에 답이 있는지"** 를 알려 주고, AI 검색은 **"답이 무엇인지"** 를 직접 말해 줍니다. 이 차이에서 장단점이 갈립니다.
 
 ## AI 검색의 장점과 한계
+
+![AI에게 요약 답변을 받는 사람](../../assets/posts/ai-search-vs-portal-search/ai-search-vs-portal-search-2.webp)
+*AI에게 요약 답변을 받는 사람 (AI 생성 이미지)*
 
 ### 장점
 
@@ -42,6 +48,9 @@ draft: false
 - **답이 매번 다를 수 있습니다.** [같은 질문에도 AI 답이 다른 이유](/blog/why-ai-gives-different-answers/)에서 설명한 성질 때문입니다.
 
 ## 포털 검색의 장점과 한계
+
+![검색 결과를 살펴보는 사람](../../assets/posts/ai-search-vs-portal-search/ai-search-vs-portal-search-3.webp)
+*검색 결과를 살펴보는 사람 (AI 생성 이미지)*
 
 ### 장점
 
@@ -72,6 +81,9 @@ draft: false
 ## 실전 방법: 두 가지를 함께 쓰기
 
 가장 좋은 방법은 둘 중 하나만 고르는 것이 아니라 **순서를 정해서 함께 쓰는 것**입니다.
+
+![AI 검색과 포털 검색을 함께 쓰는 모습](../../assets/posts/ai-search-vs-portal-search/ai-search-vs-portal-search-4.webp)
+*AI 검색과 포털 검색을 함께 쓰는 모습 (AI 생성 이미지)*
 
 ### 1단계: AI로 지도를 그린다
 
