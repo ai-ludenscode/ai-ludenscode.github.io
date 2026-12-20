@@ -17,6 +17,9 @@ ChatGPT나 Claude에게 질문하면 몇 초 만에 사람처럼 자연스러운
 
 **LLM(Large Language Model, 대규모 언어 모델)** 은 아주 많은 글을 읽고 "어떤 말 다음에 어떤 말이 오는지"의 패턴을 익힌 AI 모델입니다. ChatGPT의 GPT, Anthropic의 Claude, 구글의 Gemini가 모두 LLM입니다.
 
+![방대한 글을 읽고 배우는 AI](../../assets/posts/how-llm-works-next-token-prediction/how-llm-works-next-token-prediction-1.webp)
+*방대한 글을 읽고 배우는 AI (AI 생성 이미지)*
+
 여기서 "대규모"는 두 가지를 뜻합니다.
 
 - **학습한 글의 양**이 매우 많습니다. 공개된 웹 문서, 책, 코드 같은 방대한 텍스트를 학습합니다.
@@ -48,6 +51,9 @@ ChatGPT나 Claude에게 질문하면 몇 초 만에 사람처럼 자연스러운
 
 LLM은 글을 사람처럼 글자나 단어 단위로 읽지 않고 **토큰(token)** 이라는 조각으로 잘라서 처리합니다. 토큰은 단어 하나일 수도, 단어의 일부일 수도, 띄어쓰기나 문장 부호일 수도 있습니다.
 
+![문장을 토큰 조각으로 자르는 장면](../../assets/posts/how-llm-works-next-token-prediction/how-llm-works-next-token-prediction-3.webp)
+*문장을 토큰 조각으로 자르는 장면 (AI 생성 이미지)*
+
 - 영어 "unbelievable"은 "un", "believ", "able"처럼 여러 토큰으로 나뉠 수 있습니다.
 - 한국어는 보통 영어보다 같은 내용에 더 많은 토큰이 쓰이는 경향이 있습니다.
 
@@ -58,6 +64,9 @@ LLM은 글을 사람처럼 글자나 단어 단위로 읽지 않고 **토큰(tok
 - AI가 "이 단어에 글자가 몇 개인지" 같은 질문을 의외로 틀리는 것도, 글자가 아니라 토큰 단위로 보기 때문인 경우가 많습니다.
 
 ## LLM은 어떻게 만들어질까? 학습의 3단계
+
+![사전학습, 미세조정, 피드백으로 AI를 만드는 사람들](../../assets/posts/how-llm-works-next-token-prediction/how-llm-works-next-token-prediction-4.webp)
+*사전학습, 미세조정, 피드백으로 AI를 만드는 사람들 (AI 생성 이미지)*
 
 ### 1단계: 사전학습 (Pre-training)
 

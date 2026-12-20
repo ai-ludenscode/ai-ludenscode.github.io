@@ -21,9 +21,15 @@ Claude Code로 한창 작업하다가 사용량 제한에 걸리면 작업이 �
 
 AI 코딩 도구를 바꾸면 **대화 기록은 넘어가지 않습니다.** Claude Code와 나눈 대화를 Antigravity는 모릅니다. 그래서 작업 상태를 대화가 아니라 **저장소 안의 파일과 git 커밋**에 남겨야 합니다.
 
+![문서 바통을 넘기는 두 AI 에이전트](../../assets/posts/claude-code-antigravity-handoff/claude-code-antigravity-handoff-1.webp)
+*문서 바통을 넘기는 두 AI 에이전트 (AI 생성 이미지)*
+
 그러면 어느 에이전트든 같은 파일을 읽고 같은 지점에서 이어 갈 수 있습니다. 사람 사이의 업무 인수인계 문서와 같은 개념입니다.
 
 ## 전체 구조
+
+![작업 상태를 노트에 기록하는 사람](../../assets/posts/claude-code-antigravity-handoff/claude-code-antigravity-handoff-2.webp)
+*작업 상태를 노트에 기록하는 사람 (AI 생성 이미지)*
 
 ```
 프로젝트/
@@ -97,12 +103,18 @@ Claude Code가 제한에 걸리면 스크립트 하나만 실행합니다.
 
 전환 전에 `agy -p`(한 번 실행하고 결과만 출력하는 모드)로 인수인계가 되는지 확인했습니다. 결과는 이랬습니다.
 
+![같은 작업을 이어서 하는 협업 장면](../../assets/posts/claude-code-antigravity-handoff/claude-code-antigravity-handoff-3.webp)
+*같은 작업을 이어서 하는 협업 장면 (AI 생성 이미지)*
+
 - **첫 시도는 실패했습니다.** agy가 상태를 확인하려고 `git status`를 실행하려 했는데, `-p` 모드에서는 권한을 물어볼 수 없어서 자동으로 거부되었습니다.
 - **두 번째 시도는 성공했습니다.** 프롬프트에 "터미널 명령 없이 파일만 읽으라"고 넣자, agy가 다섯 개 파일을 모두 읽고 현재 상태와 다음 할 일을 정확히 요약했습니다. 특히 `auto_snapshot.md`가 HANDOFF.md보다 최신이라는 점까지 알아채고 그 기록으로 마지막 커밋을 확인했습니다.
 
 실제 전환 스크립트는 대화형(`-i`)이라 권한 요청이 화면에 뜨고 사람이 승인할 수 있으므로 이 문제가 없습니다.
 
 ## 만들면서 겪은 함정
+
+![함정을 조심스럽게 피해 가는 사람](../../assets/posts/claude-code-antigravity-handoff/claude-code-antigravity-handoff-4.webp)
+*함정을 조심스럽게 피해 가는 사람 (AI 생성 이미지)*
 
 - **Windows PowerShell 5.1과 한글:** BOM 없는 UTF-8로 저장한 `.ps1` 파일은 한글이 깨져서 읽힙니다. 스크립트를 **UTF-8 BOM**으로 저장해서 해결했습니다.
 - **스냅샷 파일 커밋:** 처음에는 `auto_snapshot.md`도 커밋했는데, hook이 응답마다 파일을 바꾸니 작업 트리가 항상 "수정됨" 상태였습니다. `.gitignore`에 넣어 해결했습니다.

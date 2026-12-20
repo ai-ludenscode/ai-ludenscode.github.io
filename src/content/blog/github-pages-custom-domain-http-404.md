@@ -20,6 +20,9 @@ GitHub Pages에 개인 도메인을 연결했는데, **`https://`로는 잘 열�
 
 ## 상황
 
+![404 페이지 앞에서 길을 잃은 사람](../../assets/posts/github-pages-custom-domain-http-404/github-pages-custom-domain-http-404-1.webp)
+*404 페이지 앞에서 길을 잃은 사람 (AI 생성 이미지)*
+
 - 블로그: Astro, **GitHub Actions 방식**으로 GitHub Pages 배포
 - 도메인: 하위 도메인 `ai.ludenscode.com`, DNS는 CNAME으로 `조직이름.github.io`에 연결
 - 작업 순서: **첫 배포 완료 → 그다음에 개인 도메인 등록 → 인증서 발급 → HTTPS 강제 켬**
@@ -47,6 +50,9 @@ Resolve-DnsName ai.ludenscode.com
 
 ## 확인 2: 인증서와 HTTPS 강제 설정
 
+![서버 상태와 인증서를 점검하는 사람](../../assets/posts/github-pages-custom-domain-http-404/github-pages-custom-domain-http-404-3.webp)
+*서버 상태와 인증서를 점검하는 사람 (AI 생성 이미지)*
+
 ```bash
 gh api repos/조직이름/저장소이름/pages
 ```
@@ -70,6 +76,9 @@ curl.exe -sI "http://ai.ludenscode.com/?t=12345"
 ## 해결: 배포를 한 번 더 실행
 
 의심한 부분은 **작업 순서**였습니다. 개인 도메인을 등록하기 **전에** 첫 배포가 끝났기 때문에, http 쪽 설정이 새 도메인을 반영하지 못한 것이 아닐까 생각했습니다.
+
+![http를 https로 넘겨 문제를 해결하는 장면](../../assets/posts/github-pages-custom-domain-http-404/github-pages-custom-domain-http-404-4.webp)
+*http를 https로 넘겨 문제를 해결하는 장면 (AI 생성 이미지)*
 
 그래서 코드 변경 없이 배포 workflow를 수동으로 한 번 더 실행했습니다.
 

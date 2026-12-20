@@ -21,6 +21,9 @@ AI로 블로그 글을 자동으로 쓰는 방법을 찾아보면 대부분 **AP
 
 Claude Code와 Antigravity CLI는 터미널에서 쓰는 AI 도구입니다. 두 도구 모두 **headless 모드**가 있어서, 프롬프트 하나를 넣으면 결과만 출력하고 끝납니다.
 
+![터미널에 명령을 입력하는 개발자](../../assets/posts/blog-automation-without-api/blog-automation-without-api-1.webp)
+*터미널에 명령을 입력하는 개발자 (AI 생성 이미지)*
+
 ```powershell
 claude -p "이 개요로 본문을 써줘 ..." --output-format json
 agy -p "이 초안을 검토해줘 ..." --output-format json
@@ -29,6 +32,9 @@ agy -p "이 초안을 검토해줘 ..." --output-format json
 이 명령을 사람이 직접 치는 대신 **프로그램이 대신 실행**하게 하면, 구독 계정으로 로그인된 상태 그대로 AI를 쓸 수 있습니다. API 키도, 별도 토큰 요금도 없습니다.
 
 ## 전체 구조
+
+![CLI에서 글을 만들어 예약 공개하는 흐름](../../assets/posts/blog-automation-without-api/blog-automation-without-api-2.webp)
+*CLI에서 글을 만들어 예약 공개하는 흐름 (AI 생성 이미지)*
 
 ```
 [내 PC]
@@ -56,6 +62,9 @@ agy -p "이 초안을 검토해줘 ..." --output-format json
 
 ## API 방식과 비교
 
+![API 방식과 CLI 방식을 저울로 비교](../../assets/posts/blog-automation-without-api/blog-automation-without-api-3.webp)
+*API 방식과 CLI 방식을 저울로 비교 (AI 생성 이미지)*
+
 | 항목 | API 방식 | 구독 CLI 방식 |
 |------|------|------|
 | 비용 | 토큰 단위 과금 | 구독료 안에서 사용 |
@@ -66,6 +75,9 @@ agy -p "이 초안을 검토해줘 ..." --output-format json
 | 구현 난이도 | SDK로 간단 | 프로세스 실행, 출력 파싱 필요 |
 
 ## 꼭 지켜야 할 점
+
+![게시 전에 초안을 검토하는 사람](../../assets/posts/blog-automation-without-api/blog-automation-without-api-4.webp)
+*게시 전에 초안을 검토하는 사람 (AI 생성 이미지)*
 
 ### 1. 개인용으로만
 

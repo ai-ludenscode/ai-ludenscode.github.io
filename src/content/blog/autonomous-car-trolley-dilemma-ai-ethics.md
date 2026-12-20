@@ -19,6 +19,9 @@ draft: false
 
 이지영 강사는 AI 윤리를 **네 가지 키워드**로 설명합니다.
 
+![네 가지 질문을 던지는 강의 장면](../../assets/posts/autonomous-car-trolley-dilemma-ai-ethics/autonomous-car-trolley-dilemma-ai-ethics-1.webp)
+*네 가지 질문을 던지는 강의 장면 (AI 생성 이미지)*
+
 | 키워드 | 강의에서 다룬 내용 |
 |---|---|
 | **선택** | 자율주행차와 로봇에게 어떤 윤리 원칙을 넣을 것인가 |
@@ -31,6 +34,9 @@ draft: false
 ## 트롤리 딜레마: 6명과 1명
 
 강의에서 소개한 상황은 이렇습니다. 하버드대 마이클 샌델 교수가 정의 강의 첫머리에 던지는 질문으로 알려져 있습니다.
+
+![1명과 6명 사이의 트롤리 딜레마](../../assets/posts/autonomous-car-trolley-dilemma-ai-ethics/autonomous-car-trolley-dilemma-ai-ethics-2.webp)
+*1명과 6명 사이의 트롤리 딜레마 (AI 생성 이미지)*
 
 - 당신은 열차 기관사입니다. 브레이크가 고장 났습니다.
 - **그대로 직진하면** 선로를 보수하던 작업자 6명이 숨집니다.
@@ -61,6 +67,9 @@ draft: false
 ## 자율주행차 앞에 놓인 같은 질문
 
 이 문제가 철학 교실에만 머물지 않는 이유가 **자율주행차**입니다. 사람 운전자는 사고 순간 반사적으로 핸들을 꺾지만, 자율주행차는 **개발 단계에서 미리 정해 둔 원칙**대로 움직입니다. 누군가는 그 설정값을 정해야 합니다.
+
+![갈림길 앞의 자율주행차](../../assets/posts/autonomous-car-trolley-dilemma-ai-ethics/autonomous-car-trolley-dilemma-ai-ethics-3.webp)
+*갈림길 앞의 자율주행차 (AI 생성 이미지)*
 
 강의에서 든 예는 이렇습니다.
 

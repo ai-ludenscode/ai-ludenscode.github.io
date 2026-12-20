@@ -19,6 +19,9 @@ AI 코딩 도구는 보통 대화형으로 쓰지만, **headless 모드**를 쓰
 
 ## headless 모드란?
 
+![화면 없이 터미널로 일하는 개발자](../../assets/posts/claude-code-vs-antigravity-headless/claude-code-vs-antigravity-headless-1.webp)
+*화면 없이 터미널로 일하는 개발자 (AI 생성 이미지)*
+
 | 모드 | 명령 | 동작 |
 |------|------|------|
 | 대화형 | `claude`, `agy` | 터미널에서 주고받으며 작업 |
@@ -39,6 +42,9 @@ agy -p "한 문장으로만 답하세요: 정적 사이트의 장점은?" --outp
 
 ## 결과 1: 실행 시간
 
+![두 터미널의 실행 시간을 비교하는 개발자](../../assets/posts/claude-code-vs-antigravity-headless/claude-code-vs-antigravity-headless-2.webp)
+*두 터미널의 실행 시간을 비교하는 개발자 (AI 생성 이미지)*
+
 | 도구 | 전체 실행 시간 | 도구가 보고한 처리 시간 |
 |------|------|------|
 | `claude -p` | 약 5.6초 | `duration_api_ms`: 약 2.0초 |
@@ -57,6 +63,9 @@ agy -p "한 문장으로만 답하세요: 정적 사이트의 장점은?" --outp
 
 `--output-format json`을 쓰면 둘 다 JSON 한 덩어리를 돌려주지만, **필드 이름이 다릅니다.** 프로그램에서 두 도구를 함께 쓰려면 이 차이를 맞춰 주는 코드가 필요합니다.
 
+![출력 형식을 검토하는 두 사람](../../assets/posts/claude-code-vs-antigravity-headless/claude-code-vs-antigravity-headless-3.webp)
+*출력 형식을 검토하는 두 사람 (AI 생성 이미지)*
+
 | 항목 | `claude -p` | `agy -p` |
 |------|------|------|
 | 답변 본문 | `result` | `response` |
@@ -71,6 +80,9 @@ agy -p "한 문장으로만 답하세요: 정적 사이트의 장점은?" --outp
 ## 결과 4: 권한 처리
 
 headless 모드에서 가장 조심할 부분입니다. 대화형에서는 AI가 파일을 수정하거나 명령을 실행하려 할 때 사용자에게 승인을 묻는데, **headless 모드에서는 물어볼 사람이 없습니다.**
+
+![권한을 확인받는 로봇](../../assets/posts/claude-code-vs-antigravity-headless/claude-code-vs-antigravity-headless-4.webp)
+*권한을 확인받는 로봇 (AI 생성 이미지)*
 
 실제로 `agy -p`에 "프로젝트 상태를 파악하라"고 시켰더니, agy가 `git status`를 실행하려다 이런 메시지와 함께 아무 결과도 내지 않았습니다.
 
