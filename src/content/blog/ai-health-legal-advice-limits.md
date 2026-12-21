@@ -17,6 +17,9 @@ draft: false
 
 ## 왜 건강·법률은 특히 조심해야 할까
 
+![건강과 계약 문제를 AI에게 묻는 사람](../../assets/posts/ai-health-legal-advice-limits/ai-health-legal-advice-limits-1.webp)
+*건강과 계약 문제를 AI에게 묻는 사람 (AI 생성 이미지)*
+
 | 이유 | 설명 |
 |---|---|
 | 틀리면 피해가 크다 | 잘못된 판단이 건강, 돈, 권리에 직접 영향을 줌 |
@@ -29,6 +32,9 @@ draft: false
 특히 마지막 항목을 기억해 두세요. 불안할 때 우리는 "별일 아니겠죠?"라고 묻기 쉽고, AI는 그 기대에 맞춰 안심시키는 답을 할 수 있습니다.
 
 ## AI를 써도 좋은 일
+
+![AI로 정리한 질문을 의사에게 보여 주는 사람](../../assets/posts/ai-health-legal-advice-limits/ai-health-legal-advice-limits-2.webp)
+*AI로 정리한 질문을 의사에게 보여 주는 사람 (AI 생성 이미지)*
 
 ### 1. 어려운 용어와 개념 이해
 
@@ -59,6 +65,9 @@ draft: false
 
 ## AI에게 맡기면 안 되는 일
 
+![의사가 직접 진찰하는 장면](../../assets/posts/ai-health-legal-advice-limits/ai-health-legal-advice-limits-3.webp)
+*의사가 직접 진찰하는 장면 (AI 생성 이미지)*
+
 - **진단과 치료 결정**: "이 증상이면 무슨 병이에요?", "이 약 끊어도 되나요?"의 최종 판단은 의사가 해야 합니다.
 - **약 복용량과 약 조합**: 용량, 함께 먹어도 되는 약은 의사나 약사에게 확인하세요.
 - **법적 결론과 소송 전략**: "이길 수 있나요?", "이 계약 서명해도 되나요?"는 사실관계와 증거를 직접 본 변호사가 판단해야 합니다.
@@ -75,6 +84,9 @@ draft: false
 ## 무료로 이용할 수 있는 공공 상담 창구
 
 AI로 정리한 다음에는 사람 전문가에게 확인하는 단계가 필요합니다. 비용이 걱정된다면 공공 창구부터 이용해 보세요.
+
+![변호사와 상담하는 사람](../../assets/posts/ai-health-legal-advice-limits/ai-health-legal-advice-limits-4.webp)
+*변호사와 상담하는 사람 (AI 생성 이미지)*
 
 | 분야 | 창구 | 연락처 |
 |---|---|---|

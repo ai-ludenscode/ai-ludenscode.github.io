@@ -17,6 +17,9 @@ AI에게 내가 쓴 글을 보여 주면 "훌륭한 글입니다!"라는 칭찬�
 
 AI 아첨은 영어 **sycophancy**를 옮긴 말로, 원래 뜻은 "윗사람에게 아부하는 태도"입니다. AI 분야에서는 이런 행동을 가리킵니다.
 
+![결함 있는 설계도에 박수 치는 로봇](../../assets/posts/ai-sycophancy-why-ai-agrees/ai-sycophancy-why-ai-agrees-1.webp)
+*결함 있는 설계도에 박수 치는 로봇 (AI 생성 이미지)*
+
 | 아첨의 모습 | 예시 |
 |---|---|
 | 무조건적인 칭찬 | 평범한 글이나 계획에도 "훌륭하다", "완벽하다" |
@@ -58,6 +61,9 @@ OpenAI는 공식 글 「[Sycophancy in GPT-4o](https://openai.com/index/sycophan
 - **감정적으로 힘들 때**: 극단적인 생각이나 잘못된 믿음에도 AI가 동조하면 위험할 수 있습니다. 이런 때는 AI보다 주변 사람이나 전문 상담의 도움을 받는 것이 우선입니다.
 
 ## AI 아첨에 휘둘리지 않는 질문법
+
+![냉정한 검토를 요청받은 AI](../../assets/posts/ai-sycophancy-why-ai-agrees/ai-sycophancy-why-ai-agrees-4.webp)
+*냉정한 검토를 요청받은 AI (AI 생성 이미지)*
 
 ### 1. 내 의견을 먼저 말하지 않기
 

@@ -39,6 +39,9 @@ ChatGPT를 만든 OpenAI는 2023년 1월 AI가 쓴 글을 판별하는 도구(AI
 
 스탠퍼드 대학 연구진(Liang 외, 2023)은 시중의 AI 검출기 7개에 사람이 직접 쓴 글을 넣어 보았습니다([Stanford HAI 소개](https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers)).
 
+![AI 판정을 받은 시험지를 든 학생](../../assets/posts/ai-detector-accuracy-limits/ai-detector-accuracy-limits-2.webp)
+*AI 판정을 받은 시험지를 든 학생 (AI 생성 이미지)*
+
 - 미국 중학생(8학년)이 쓴 에세이는 거의 정확하게 사람의 글로 판정했습니다.
 - 그러나 영어가 모국어가 아닌 학생들의 TOEFL 에세이는 **절반 이상(61.22%)이 AI 작성으로 판정**되었습니다.
 - 91편 중 18편은 **7개 검출기 모두가** AI 작성으로 판정했습니다.
@@ -64,6 +67,9 @@ ChatGPT를 만든 OpenAI는 2023년 1월 AI가 쓴 글을 판별하는 도구(AI
 다만 글(텍스트)의 워터마크는 문장을 조금만 바꿔도 지워지기 쉽고, 모든 AI 서비스가 같은 방식을 쓰는 것도 아니어서 아직 만능 해결책은 아닙니다.
 
 ## 상황별 대처법
+
+![작성 과정 기록으로 해명하는 학생과 교사](../../assets/posts/ai-detector-accuracy-limits/ai-detector-accuracy-limits-3.webp)
+*작성 과정 기록으로 해명하는 학생과 교사 (AI 생성 이미지)*
 
 ### 학생이라면
 
