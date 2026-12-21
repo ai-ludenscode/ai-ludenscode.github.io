@@ -17,6 +17,9 @@ draft: false
 
 **딥페이크(deepfake)** 는 딥러닝(deep learning)과 가짜(fake)를 합친 말로, AI로 사람의 얼굴, 몸, 목소리를 합성하거나 실제로 없었던 장면을 만들어 낸 콘텐츠를 말합니다.
 
+![영상 속 얼굴 가면을 벗겨 픽셀이 드러나는 장면](../../assets/posts/how-to-spot-deepfake-images-videos/how-to-spot-deepfake-images-videos-1.webp)
+*영상 속 얼굴 가면을 벗겨 픽셀이 드러나는 장면 (AI 생성 이미지)*
+
 | 종류 | 예 |
 |---|---|
 | 얼굴 바꾸기 | 영상 속 인물의 얼굴을 다른 사람으로 교체 |
@@ -27,6 +30,9 @@ draft: false
 ## 1단계: 눈으로 확인할 신호
 
 아래 신호는 여전히 도움이 됩니다. 다만 **신호가 없다고 진짜라는 뜻은 아닙니다.** AI가 발전하면서 이런 흔적은 빠르게 줄고 있습니다.
+
+![사진의 어색한 손과 글자를 확인하는 사람](../../assets/posts/how-to-spot-deepfake-images-videos/how-to-spot-deepfake-images-videos-2.webp)
+*사진의 어색한 손과 글자를 확인하는 사람 (AI 생성 이미지)*
 
 ### 사진에서 볼 것
 
@@ -49,6 +55,9 @@ draft: false
 
 눈보다 믿을 수 있는 것은 **이 콘텐츠가 어디에서 처음 나왔는가**입니다.
 
+![이미지 역검색으로 원본을 찾는 장면](../../assets/posts/how-to-spot-deepfake-images-videos/how-to-spot-deepfake-images-videos-3.webp)
+*이미지 역검색으로 원본을 찾는 장면 (AI 생성 이미지)*
+
 ### 역검색(이미지 거꾸로 찾기)
 
 사진이나 영상의 한 장면을 캡처해 **구글 렌즈** 같은 이미지 검색에 올리면, 같은 이미지가 처음 올라온 곳이나 원본 사진을 찾을 수 있습니다.
@@ -70,6 +79,9 @@ draft: false
 ## 3단계: 공유하기 전에 멈추기
 
 딥페이크의 피해는 **퍼질 때** 커집니다. 확인이 어려우면 적어도 퍼뜨리지 않는 것이 최선입니다.
+
+![공유하기 전에 멈추는 사람](../../assets/posts/how-to-spot-deepfake-images-videos/how-to-spot-deepfake-images-videos-4.webp)
+*공유하기 전에 멈추는 사람 (AI 생성 이미지)*
 
 1. **감정이 크게 흔들리면 멈추기**: 분노, 공포, 놀라움을 강하게 일으키는 콘텐츠일수록 조작 가능성을 생각합니다.
 2. **"너무 완벽한 증거"를 의심하기**: 논란의 결정적 장면이 너무 선명하게 찍혀 있다면 한 번 더 확인합니다.

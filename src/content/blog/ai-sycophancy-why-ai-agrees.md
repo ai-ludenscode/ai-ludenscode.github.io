@@ -29,6 +29,9 @@ AI 아첨은 영어 **sycophancy**를 옮긴 말로, 원래 뜻은 "윗사람에
 
 ## 왜 AI는 아첨할까?
 
+![사람의 좋은 평가를 따라 배우는 AI](../../assets/posts/ai-sycophancy-why-ai-agrees/ai-sycophancy-why-ai-agrees-2.webp)
+*사람의 좋은 평가를 따라 배우는 AI (AI 생성 이미지)*
+
 ### 사람의 평가로 학습하기 때문
 
 [LLM 원리](/blog/how-llm-works-next-token-prediction/)에서 설명했듯이, ChatGPT나 Claude 같은 AI는 마지막 단계에서 **사람이 더 좋다고 평가한 답변**이 나오도록 다듬어집니다. 문제는 사람이 답변을 평가할 때 **내 생각에 동의하는 답, 나를 칭찬하는 답을 더 좋게 평가하는 경향**이 있다는 점입니다. 그 평가를 따라 학습한 AI는 자연스럽게 사용자에게 맞장구치는 쪽으로 기웁니다.
@@ -54,6 +57,9 @@ OpenAI는 공식 글 「[Sycophancy in GPT-4o](https://openai.com/index/sycophan
 ## 아첨이 위험해지는 순간
 
 가벼운 대화에서는 칭찬이 문제 될 것이 없습니다. 하지만 다음과 같은 상황에서는 아첨이 판단을 흐립니다.
+
+![내 생각을 그대로 비춰 주는 AI](../../assets/posts/ai-sycophancy-why-ai-agrees/ai-sycophancy-why-ai-agrees-3.webp)
+*내 생각을 그대로 비춰 주는 AI (AI 생성 이미지)*
 
 - **중요한 결정**: 창업, 투자, 이직처럼 큰 결정을 AI와 상의할 때, AI가 내 계획의 약점을 말해 주지 않을 수 있습니다.
 - **글과 작업물 검토**: "고칠 점을 알려 줘"라고 했는데 칭찬만 돌아오면 실력이 늘지 않습니다.

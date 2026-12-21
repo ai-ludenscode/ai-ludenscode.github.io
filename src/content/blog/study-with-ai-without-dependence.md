@@ -17,6 +17,9 @@ draft: false
 
 펜실베이니아대 와튼스쿨 연구진(Bastani 외)은 튀르키예의 고등학생 약 1,000명을 대상으로 수학 수업에서 실험을 했습니다. 결과는 2025년 미국국립과학원회보(PNAS)에 「[Generative AI without guardrails can harm learning](https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html)」이라는 제목으로 실렸습니다.
 
+![수학 시험을 보는 학생들](../../assets/posts/study-with-ai-without-dependence/study-with-ai-without-dependence-1.webp)
+*수학 시험을 보는 학생들 (AI 생성 이미지)*
+
 학생들은 세 그룹으로 나뉘었습니다.
 
 | 그룹 | 연습할 때 쓴 도구 |
@@ -40,11 +43,17 @@ AI를 쓴 두 그룹 모두 연습 문제 점수가 크게 올랐습니다. 비�
 
 ## 이 연구가 알려 주는 것
 
+![AI에 기대다가 혼자 서려는 학생](../../assets/posts/study-with-ai-without-dependence/study-with-ai-without-dependence-2.webp)
+*AI에 기대다가 혼자 서려는 학생 (AI 생성 이미지)*
+
 1. **연습 점수가 오른다고 실력이 오른 것은 아니다.** AI 도움을 받은 결과와 내가 할 수 있는 것은 다릅니다.
 2. **정답을 바로 받는 방식이 문제다.** 같은 AI라도 힌트를 주는 방식은 학습을 해치지 않았습니다.
 3. **AI 사용법이 결과를 가른다.** AI를 쓰느냐 마느냐보다 **어떻게** 쓰느냐가 중요합니다.
 
 ## 의존하지 않고 AI로 공부하는 다섯 가지 방법
+
+![정답 대신 힌트를 주는 AI 튜터](../../assets/posts/study-with-ai-without-dependence/study-with-ai-without-dependence-3.webp)
+*정답 대신 힌트를 주는 AI 튜터 (AI 생성 이미지)*
 
 ### 1. 정답 대신 힌트를 요청하기
 
@@ -97,6 +106,9 @@ AI에게 묻기 전에 **스스로 먼저 풀어 봅니다.** 그다음 내 풀�
 ## 부모님과 선생님께
 
 아이가 AI로 숙제를 하는 모습을 보면 걱정이 앞섭니다. 무조건 막기보다는 위의 연구 결과를 함께 이야기해 보세요. **"AI를 쓰면 연습 점수는 오르지만, 답만 베끼면 시험에서 17% 떨어졌대"** 라는 이야기는 아이에게도 설득력이 있습니다. 그리고 힌트를 받는 질문법을 함께 연습해 보세요.
+
+![집에서 공부하는 아이와 응원하는 부모](../../assets/posts/study-with-ai-without-dependence/study-with-ai-without-dependence-4.webp)
+*집에서 공부하는 아이와 응원하는 부모 (AI 생성 이미지)*
 
 학교마다 과제에 AI를 써도 되는 범위가 다르므로, 그 규칙을 먼저 확인하는 것도 중요합니다.
 

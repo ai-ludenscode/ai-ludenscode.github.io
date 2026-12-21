@@ -17,6 +17,9 @@ AI에게 질문할 때 우리는 화면 속 글자만 봅니다. 하지만 그 �
 
 국제에너지기구(IEA)는 2025년 4월 보고서 「[Energy and AI](https://www.iea.org/reports/energy-and-ai/executive-summary)」에서 데이터센터의 전력 수요를 이렇게 추정했습니다.
 
+![데이터센터 서버와 늘어나는 전력 그래프](../../assets/posts/ai-energy-water-environmental-cost/ai-energy-water-environmental-cost-1.webp)
+*데이터센터 서버와 늘어나는 전력 그래프 (AI 생성 이미지)*
+
 | 항목 | 수치 |
 |---|---|
 | 2024년 전 세계 데이터센터 전력 사용 | 약 **415 TWh** (전 세계 전력의 약 1.5%) |
@@ -32,6 +35,9 @@ AI에게 질문할 때 우리는 화면 속 글자만 봅니다. 하지만 그 �
 
 개인이 AI에게 질문 한 번 할 때 쓰는 에너지는 얼마일까요? 최근 AI 회사들이 직접 수치를 공개하기 시작했습니다.
 
+![질문 하나의 에너지와 수많은 질문](../../assets/posts/ai-energy-water-environmental-cost/ai-energy-water-environmental-cost-2.webp)
+*질문 하나의 에너지와 수많은 질문 (AI 생성 이미지)*
+
 - **구글**(2025년 8월 발표): Gemini 앱의 텍스트 질문 1회(중앙값)에 약 **0.24Wh**의 전기와 약 **0.26mL의 물**(물방울 약 다섯 방울)이 쓰인다고 밝혔습니다.
 - **OpenAI**: 샘 올트먼 CEO는 2025년 6월 블로그 글에서 ChatGPT 질문 1회의 평균 전력이 약 **0.34Wh**라고 밝혔습니다.
 
@@ -46,6 +52,9 @@ AI에게 질문할 때 우리는 화면 속 글자만 봅니다. 하지만 그 �
 
 AI가 물을 쓴다는 말이 이상하게 들릴 수 있습니다. 물은 크게 두 곳에서 쓰입니다.
 
+![데이터센터의 냉각탑과 물](../../assets/posts/ai-energy-water-environmental-cost/ai-energy-water-environmental-cost-3.webp)
+*데이터센터의 냉각탑과 물 (AI 생성 이미지)*
+
 1. **서버 냉각**: 서버는 계산하면서 많은 열을 냅니다. 많은 데이터센터가 냉각탑에서 물을 증발시켜 열을 식히는데, 이때 증발한 물은 다시 쓸 수 없습니다.
 2. **전기 생산**: 데이터센터에 전기를 공급하는 화력·원자력 발전소도 냉각에 물을 씁니다.
 
@@ -54,6 +63,9 @@ AI가 물을 쓴다는 말이 이상하게 들릴 수 있습니다. 물은 크�
 ## AI가 환경에 도움이 되는 면도 있다
 
 공정하게 보려면 반대쪽도 봐야 합니다. IEA 보고서는 AI가 에너지 분야에서 **효율을 높이는 도구**가 될 수 있다고도 분석했습니다.
+
+![재생에너지로 움직이는 데이터센터](../../assets/posts/ai-energy-water-environmental-cost/ai-energy-water-environmental-cost-4.webp)
+*재생에너지로 움직이는 데이터센터 (AI 생성 이미지)*
 
 - 전력망의 수요 예측과 고장 감지
 - 공장과 건물의 에너지 사용 최적화

@@ -17,6 +17,9 @@ draft: false
 
 필터 버블은 미국의 시민운동가 엘리 프레이저(Eli Pariser)가 2011년 책 『생각 조종자들(The Filter Bubble)』에서 널리 알린 개념입니다. 검색 결과와 뉴스 피드가 사람마다 다르게 맞춤화되면서, 각자가 **보이지 않는 비눗방울 안에 갇혀** 자기와 비슷한 정보만 보게 된다는 뜻입니다.
 
+![비슷한 콘텐츠만 보이는 비눗방울 속 사람](../../assets/posts/filter-bubble-recommendation-algorithm/filter-bubble-recommendation-algorithm-1.webp)
+*비슷한 콘텐츠만 보이는 비눗방울 속 사람 (AI 생성 이미지)*
+
 비슷한 말로 **에코 체임버(echo chamber, 반향실)** 가 있습니다. 같은 생각을 가진 사람끼리 모여 서로의 의견을 메아리처럼 주고받으며 생각이 더 강해지는 현상입니다.
 
 | 개념 | 주된 원인 |
@@ -28,6 +31,9 @@ draft: false
 ## 추천 알고리즘은 어떻게 작동할까
 
 추천 알고리즘은 AI의 한 종류입니다. 내가 **무엇을 클릭하고, 얼마나 오래 보고, 무엇에 좋아요를 누르고, 무엇을 건너뛰는지**를 기록해 다음에 볼 만한 콘텐츠를 예측합니다.
+
+![반응을 바탕으로 추천을 만드는 알고리즘](../../assets/posts/filter-bubble-recommendation-algorithm/filter-bubble-recommendation-algorithm-2.webp)
+*반응을 바탕으로 추천을 만드는 알고리즘 (AI 생성 이미지)*
 
 이 알고리즘의 목표는 보통 **사용자가 오래 머무는 것**입니다. 그래서 내가 이미 좋아하는 것, 감정을 강하게 자극하는 것이 추천되기 쉽습니다. 알고리즘에게는 "다양한 관점"보다 "계속 보게 만드는 것"이 더 중요한 경우가 많습니다.
 
@@ -45,6 +51,9 @@ draft: false
 
 ChatGPT 같은 생성형 AI가 정보를 얻는 통로가 되면서 새로운 질문이 생겼습니다.
 
+![같은 의견이 메아리치는 말풍선](../../assets/posts/filter-bubble-recommendation-algorithm/filter-bubble-recommendation-algorithm-3.webp)
+*같은 의견이 메아리치는 말풍선 (AI 생성 이미지)*
+
 ### 1. 하나의 답이 주는 착각
 
 검색 결과는 여러 링크를 보여 주지만, AI는 **하나의 정리된 답**을 줍니다. 여러 관점이 있는 주제도 하나의 매끄러운 문장으로 정리되면, 다른 관점이 있다는 사실을 놓치기 쉽습니다. [AI 검색과 포털 검색](/blog/ai-search-vs-portal-search/)을 함께 쓰는 것이 도움이 되는 이유입니다.
@@ -58,6 +67,9 @@ AI는 사용자의 생각에 맞장구치는 경향이 있습니다([AI 아첨](
 AI의 답은 학습한 데이터의 관점을 반영합니다. 특정 언어나 문화권의 자료가 많으면 그 관점이 기본값이 될 수 있습니다([AI 편향](/blog/ai-bias-examples/)).
 
 ## 필터 버블에서 벗어나는 실천 방법
+
+![비눗방울 밖의 다른 관점을 잡는 손](../../assets/posts/filter-bubble-recommendation-algorithm/filter-bubble-recommendation-algorithm-4.webp)
+*비눗방울 밖의 다른 관점을 잡는 손 (AI 생성 이미지)*
 
 ### 추천 알고리즘 관리하기
 

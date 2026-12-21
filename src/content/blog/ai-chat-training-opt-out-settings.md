@@ -17,6 +17,9 @@ AI와 대화하다 보면 문득 궁금해집니다. "내가 입력한 내용이
 
 ## 먼저 알아 둘 세 가지
 
+![학습, 저장, 검토의 차이](../../assets/posts/ai-chat-training-opt-out-settings/ai-chat-training-opt-out-settings-1.webp)
+*학습, 저장, 검토의 차이 (AI 생성 이미지)*
+
 | 구분 | 뜻 |
 |---|---|
 | **학습 사용** | 내 대화를 다음 AI 모델을 개선하는 데 쓰는 것 |
@@ -28,6 +31,9 @@ AI와 대화하다 보면 문득 궁금해집니다. "내가 입력한 내용이
 ## ChatGPT: "모두를 위한 모델 개선" 끄기
 
 OpenAI의 ChatGPT는 개인 계정(무료, Plus 등)에서 이 설정이 **기본으로 켜져 있습니다.**
+
+![학습 사용 스위치를 끄는 손](../../assets/posts/ai-chat-training-opt-out-settings/ai-chat-training-opt-out-settings-2.webp)
+*학습 사용 스위치를 끄는 손 (AI 생성 이미지)*
 
 ### 끄는 방법
 
@@ -57,6 +63,9 @@ Anthropic의 발표에 따르면 학습 사용을 허용하면 새 대화가 **�
 
 구글 Gemini는 **Gemini 앱 활동(Gemini Apps Activity, Keep Activity)** 설정으로 대화 저장과 활용을 관리합니다.
 
+![앱 활동 설정을 조정하는 사람](../../assets/posts/ai-chat-training-opt-out-settings/ai-chat-training-opt-out-settings-3.webp)
+*앱 활동 설정을 조정하는 사람 (AI 생성 이미지)*
+
 ### 끄는 방법
 
 1. 컴퓨터에서 gemini.google.com에 접속합니다.
@@ -85,6 +94,9 @@ Anthropic의 발표에 따르면 학습 사용을 허용하면 새 대화가 **�
 ## 설정보다 중요한 습관
 
 설정을 끄는 것은 좋은 출발이지만, 완벽한 보호는 아닙니다.
+
+![오래된 대화를 정리하고 정책을 확인하는 사람](../../assets/posts/ai-chat-training-opt-out-settings/ai-chat-training-opt-out-settings-4.webp)
+*오래된 대화를 정리하고 정책을 확인하는 사람 (AI 생성 이미지)*
 
 1. **민감한 정보는 처음부터 넣지 않기**: 학습을 꺼도 저장과 검토는 남습니다.
 2. **기본값을 믿지 않기**: 약관이 바뀌면 설정 화면도 바뀝니다. 몇 달에 한 번 설정을 다시 확인하세요.

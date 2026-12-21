@@ -17,6 +17,9 @@ draft: false
 
 ## 사람들은 왜 AI에게 마음을 털어놓을까
 
+![AI와 대화하는 사람](../../assets/posts/ai-companion-emotional-dependence/ai-companion-emotional-dependence-1.webp)
+*AI와 대화하는 사람 (AI 생성 이미지)*
+
 - **언제든 응답한다**: 새벽 3시에도 바로 대답합니다.
 - **판단하지 않는다**: 부끄러운 이야기도 부담 없이 할 수 있습니다.
 - **항상 친절하다**: 짜증 내거나 지루해하지 않습니다.
@@ -27,6 +30,9 @@ draft: false
 ## 연구: 많이 쓸수록 더 외로웠다
 
 OpenAI와 MIT 미디어랩은 2025년 3월, ChatGPT 사용과 정서적 상태의 관계를 다룬 두 개의 연구를 함께 발표했습니다([OpenAI 소개 글](https://openai.com/index/affective-use-study)).
+
+![밤에 혼자 휴대폰을 보는 사람](../../assets/posts/ai-companion-emotional-dependence/ai-companion-emotional-dependence-2.webp)
+*밤에 혼자 휴대폰을 보는 사람 (AI 생성 이미지)*
 
 - OpenAI는 약 **4,000만 건의 대화**를 사람이 직접 보지 않는 자동 분석 방식으로 살폈습니다.
 - MIT 미디어랩은 약 **1,000명**이 4주 동안 ChatGPT를 쓰게 하는 실험을 진행했습니다.
@@ -46,6 +52,9 @@ OpenAI와 MIT 미디어랩은 2025년 3월, ChatGPT 사용과 정서적 상태�
 
 ChatGPT 같은 범용 챗봇과 달리, **AI 동반자(컴패니언) 앱**은 처음부터 **관계를 맺도록** 설계되어 있습니다. 이름과 성격을 가진 캐릭터가 나를 기억하고, 안부를 묻고, 애정을 표현합니다.
 
+![AI 캐릭터와 창밖의 친구](../../assets/posts/ai-companion-emotional-dependence/ai-companion-emotional-dependence-3.webp)
+*AI 캐릭터와 창밖의 친구 (AI 생성 이미지)*
+
 이런 설계에는 고려할 점이 있습니다.
 
 - **오래 머물게 하는 것이 사업 모델**인 경우가 많습니다. 대화 시간이 늘수록 유료 결제로 이어집니다.
@@ -64,6 +73,9 @@ ChatGPT 같은 범용 챗봇과 달리, **AI 동반자(컴패니언) 앱**은 �
 - [ ] AI 앱에 생각보다 많은 돈을 쓰고 있다.
 
 ## AI를 정서적으로 건강하게 쓰는 방법
+
+![휴대폰을 내려놓고 마음을 돌보는 사람](../../assets/posts/ai-companion-emotional-dependence/ai-companion-emotional-dependence-4.webp)
+*휴대폰을 내려놓고 마음을 돌보는 사람 (AI 생성 이미지)*
 
 ### 1. 정리 도구로 쓰기
 

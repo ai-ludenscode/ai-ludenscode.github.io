@@ -17,6 +17,9 @@ draft: false
 
 "AI라는 게 있는데요"로 시작하면 어렵게 느끼십니다. 부모님이 **평소에 불편해하시던 일** 하나에서 시작하세요.
 
+![휴대폰으로 요리법을 찾는 어르신 부부](../../assets/posts/teaching-ai-to-seniors-parents/teaching-ai-to-seniors-parents-1.webp)
+*휴대폰으로 요리법을 찾는 어르신 부부 (AI 생성 이미지)*
+
 | 이런 불편이 있다면 | AI에게 이렇게 |
 |---|---|
 | 공문서, 안내문이 어렵다 | "이 안내문 사진을 쉬운 말로 설명해 줘" |
@@ -32,6 +35,9 @@ draft: false
 
 어르신께 가장 큰 장벽은 **작은 화면에 글자를 입력하는 일**입니다. 다행히 ChatGPT, Gemini 같은 AI 앱은 대부분 **음성으로 질문**할 수 있습니다.
 
+![마이크 버튼으로 말해 보는 어머니와 자녀](../../assets/posts/teaching-ai-to-seniors-parents/teaching-ai-to-seniors-parents-2.webp)
+*마이크 버튼으로 말해 보는 어머니와 자녀 (AI 생성 이미지)*
+
 - 입력창 옆의 **마이크 버튼**을 누르고 말하면 글자로 바뀝니다.
 - 일부 앱은 **음성 대화 모드**가 있어 전화하듯 말로 묻고 말로 답을 들을 수 있습니다.
 - 휴대폰의 **글자 크기**를 크게 설정해 두면 답을 읽기 편합니다.
@@ -41,6 +47,9 @@ draft: false
 ## 3단계: 사진으로 묻는 법
 
 요즘 AI는 **사진을 보고 설명**할 수 있습니다. 어르신께 특히 유용한 기능입니다.
+
+![안내문을 사진으로 찍어 묻는 어르신](../../assets/posts/teaching-ai-to-seniors-parents/teaching-ai-to-seniors-parents-3.webp)
+*안내문을 사진으로 찍어 묻는 어르신 (AI 생성 이미지)*
 
 - 관공서에서 온 **안내문**을 찍어서 "중요한 내용만 알려 줘"
 - 처음 보는 **가전제품 버튼**을 찍어서 "이 버튼은 뭐야?"
@@ -59,6 +68,9 @@ draft: false
 ## 꼭 함께 알려 드릴 안전 수칙
 
 편리함만큼 중요한 것이 안전입니다. 사기범은 디지털에 익숙하지 않은 어르신을 많이 노립니다.
+
+![가족 대화방에서 안전 수칙을 확인하는 어르신](../../assets/posts/teaching-ai-to-seniors-parents/teaching-ai-to-seniors-parents-4.webp)
+*가족 대화방에서 안전 수칙을 확인하는 어르신 (AI 생성 이미지)*
 
 ### 1. AI도 틀릴 수 있어요
 
