@@ -16,3 +16,6 @@ export const PARENT_SITE_URL = 'https://ludenscode.com';
 export const GOOGLE_SITE_VERIFICATION = 'fW40nul_4y_iA_pmGTWJqzWZPmCxkes8hgWLxfINrbo';
 // 네이버 서치어드바이저 → 사이트 등록 → HTML 태그 방식의 content 값
 export const NAVER_SITE_VERIFICATION = 'df5a8dd39f0b5ad1a015b7de8f41487541dc54f0';
+
+// 구글 애드센스 게시자 ID (ludenscode.com 계정, 루트 도메인 ads.txt와 같은 값). 비우면 광고 코드를 출력하지 않음
+export const ADSENSE_CLIENT = 'ca-pub-6584060122932267';
